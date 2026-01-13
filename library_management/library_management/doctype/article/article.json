@@ -66,9 +66,10 @@
   }
  ],
  "grid_page_length": 50,
+ "image_field": "image",
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-01-12 16:57:04.290273",
+ "modified": "2026-01-13 12:21:31.113653",
  "modified_by": "Administrator",
  "module": "Library Management",
  "name": "Article",
