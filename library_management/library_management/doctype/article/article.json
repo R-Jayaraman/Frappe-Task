@@ -14,7 +14,9 @@
   "status",
   "publisher",
   "section_break_wlsz",
-  "description"
+  "description",
+  "tab_2_tab",
+  "quantity"
  ],
  "fields": [
   {
@@ -63,13 +65,25 @@
    "fieldname": "publisher",
    "fieldtype": "Data",
    "label": "Publisher"
+  },
+  {
+   "fieldname": "tab_2_tab",
+   "fieldtype": "Tab Break",
+   "label": "Quantity"
+  },
+  {
+   "default": "4",
+   "fieldname": "quantity",
+   "fieldtype": "Int",
+   "label": "Quantity",
+   "reqd": 1
   }
  ],
  "grid_page_length": 50,
  "image_field": "image",
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-01-13 12:21:31.113653",
+ "modified": "2026-01-23 12:44:55.916922",
  "modified_by": "Administrator",
  "module": "Library Management",
  "name": "Article",

@@ -8,10 +8,14 @@
  "field_order": [
   "article",
   "library_member",
-  "column_break_arxs",
   "type",
-  "date",
-  "amended_from"
+  "amended_from",
+  "column_break_arxs",
+  "issue_date",
+  "expected_return_date",
+  "actual_return_date",
+  "is_overdue",
+  "penalty_amount"
  ],
  "fields": [
   {
@@ -37,11 +41,6 @@
    "options": "Issue\nReturn"
   },
   {
-   "fieldname": "date",
-   "fieldtype": "Date",
-   "label": "Date"
-  },
-  {
    "fieldname": "amended_from",
    "fieldtype": "Link",
    "label": "Amended From",
@@ -50,13 +49,41 @@
    "print_hide": 1,
    "read_only": 1,
    "search_index": 1
+  },
+  {
+   "fieldname": "issue_date",
+   "fieldtype": "Date",
+   "label": "Issue Date"
+  },
+  {
+   "fieldname": "expected_return_date",
+   "fieldtype": "Date",
+   "label": "Expected Return Date"
+  },
+  {
+   "fieldname": "actual_return_date",
+   "fieldtype": "Date",
+   "label": "Actual Return Date"
+  },
+  {
+   "default": "0",
+   "fieldname": "is_overdue",
+   "fieldtype": "Check",
+   "label": "Is Overdue",
+   "read_only": 1
+  },
+  {
+   "fieldname": "penalty_amount",
+   "fieldtype": "Currency",
+   "label": "Penalty Amount",
+   "read_only": 1
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2026-01-13 22:23:07.346486",
+ "modified": "2026-01-19 15:16:02.309550",
  "modified_by": "Administrator",
  "module": "Library Management",
  "name": "Library Transaction",

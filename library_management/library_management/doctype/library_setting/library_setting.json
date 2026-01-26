@@ -5,19 +5,32 @@
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
-  "section_break_ofze"
+  "loan_period",
+  "maximum_number_of_issued_articles",
+  "penalty_rate_per_day"
  ],
  "fields": [
   {
-   "fieldname": "section_break_ofze",
-   "fieldtype": "Section Break"
+   "fieldname": "loan_period",
+   "fieldtype": "Int",
+   "label": "Loan Period"
+  },
+  {
+   "fieldname": "penalty_rate_per_day",
+   "fieldtype": "Currency",
+   "label": "Penalty Rate Per Day"
+  },
+  {
+   "fieldname": "maximum_number_of_issued_articles",
+   "fieldtype": "Int",
+   "label": "Maximum number of Issued Articles"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "issingle": 1,
  "links": [],
- "modified": "2026-01-18 23:51:43.338666",
+ "modified": "2026-01-19 15:38:36.259204",
  "modified_by": "Administrator",
  "module": "Library Management",
  "name": "Library Setting",
