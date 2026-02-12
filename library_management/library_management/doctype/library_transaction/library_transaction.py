@@ -1,130 +1,182 @@
 import frappe
 from frappe.model.document import Document
-from frappe.model.docstatus import DocStatus
-from frappe.utils import date_diff, add_days
+from frappe.utils import add_days, date_diff
+from decimal import Decimal
 
 
 class LibraryTransaction(Document):
 
     def before_submit(self):
-        # Handle the logic before submitting a transaction
         if self.type == "Issue":
-            self._validate_membership()
-            self._check_pending_penalty()
-            self._check_maximum_limit()
-            self._set_expected_return_date()
-            self._issue_article()
-
+            self.issue_article()
         elif self.type == "Return":
-            self._validate_return()
-            self._calculate_penalty()
-            self._return_article()
+            self.return_article()
 
-    # ISSUE LOGIC
 
-    def _issue_article(self):
-        # Issue an article to the member
-        article = frappe.get_doc("Article", self.article)
+    def issue_article(self):
 
-        if article.quantity <= 0:
-            frappe.throw("No copies available for this article")
-
-        article.quantity -= 1
-        article.save()
-
-    def _set_expected_return_date(self):
-        # Set the expected return date based on the loan period
         if not self.issue_date:
-            return
+            frappe.throw("Issue Date required")
 
-        loan_period = frappe.db.get_single_value("Library Setting", "loan_period")
 
-        if loan_period:
-            self.expected_return_date = add_days(self.issue_date, int(loan_period))
-
-    def _check_maximum_limit(self):
-        # Check if the member has reached the maximum limit of issued articles
-        max_articles = frappe.db.get_single_value("Library Setting", "maximum_number_of_issued_articles")
-
-        if not max_articles:
-            return
-
-        count = frappe.db.count(
-            "Library Transaction",
-            {
-                "library_member": self.library_member,
-                "type": "Issue",
-                "docstatus": DocStatus.submitted(),
-            },
-        )
-
-        if count >= max_articles:
-            frappe.throw("Maximum limit reached for issuing articles")
-
-    def _validate_membership(self):
-        # Validate if the member has an active membership
-        valid_membership = frappe.db.exists(
+        membership = frappe.db.exists(
             "Library Membership",
             {
                 "library_member": self.library_member,
-                "docstatus": DocStatus.submitted(),
+                "docstatus": 1,
                 "from_date": ("<=", self.issue_date),
                 "to_date": (">=", self.issue_date),
             },
         )
 
-        if not valid_membership:
-            frappe.throw("The member does not have a valid membership")
+        if not membership:
+            frappe.throw("No valid membership")
 
-    def _check_pending_penalty(self):
-        # Check if the member has any unpaid penalties
-        pending_penalty = frappe.db.exists(
-            "Library Transaction",
+        # Unpaid penalty check
+
+        unpaid = frappe.db.exists(
+            "Library Penalty",
             {
                 "library_member": self.library_member,
-                "type": "Return",
-                "penalty_amount": (">", 0),
-                "penalty_paid": 0,
-                "docstatus": DocStatus.submitted(),
-            },
+                "type": "Unpaid",
+                "docstatus": ["!=", 2]
+            },      
         )
 
-        if pending_penalty:
-            frappe.throw("You have unpaid penalty. Please clear it before issuing a new article.")
+        if unpaid:
+            frappe.throw("Unpaid penalty exists")
 
-    #RETURN LOGIC
 
-    def _validate_return(self):
-        # Validate if the article was issued to the member
-        issued = frappe.db.exists(
+        settings = frappe.get_single("Library Setting")
+
+        max_limit = int(settings.maximum_number_of_issued_articles or 0)
+        loan_period = int(settings.loan_period or 0)
+
+        if max_limit < 0:
+            max_limit = 0
+
+        if loan_period < 0:
+            loan_period = 0
+
+        # Issue count check
+
+        if max_limit > 0:
+            issued_count = frappe.db.count(
+                "Library Transaction",
+                {
+                    "library_member": self.library_member,
+                    "type": "Issue",
+                    "docstatus": 1,
+                },
+            ) or 0
+
+            if issued_count >= max_limit:
+                frappe.throw("Maximum issue limit reached")
+
+        # Expected return date
+
+        if loan_period > 0:
+            self.expected_return_date = add_days(
+                self.issue_date,
+                loan_period
+            )
+
+        # Article quantity update
+
+        article = frappe.get_doc("Article", self.article, for_update=True)
+
+        issued_qty = int(article.issued_quantity or 0)
+        total_qty = int(article.total_quantity or 0)
+        available_qty = int(article.available_quantity )
+
+        if available_qty <= 0:
+            frappe.throw("No copies available")
+
+        new_issued = issued_qty + 1
+
+        if new_issued > total_qty:
+            frappe.throw("Issue quantity exceeds total quantity")
+
+        article.db_set("issued_quantity", new_issued)
+        article.db_set("available_quantity", total_qty - new_issued)
+
+    # return logic
+
+    def return_article(self):
+
+        if not self.actual_return_date:
+            frappe.throw("Actual Return Date required")
+
+        # Find last issue record
+
+        issue = frappe.db.get_value(
             "Library Transaction",
             {
                 "article": self.article,
                 "library_member": self.library_member,
                 "type": "Issue",
-                "docstatus": DocStatus.submitted(),
+                "docstatus": 1,
             },
+            ["issue_date", "expected_return_date"],
+            order_by="creation desc",
+            as_dict=True,
         )
 
-        if not issued:
-            frappe.throw("This article was not issued to this member")
+        if not issue:
+            frappe.throw("No Issue record found")
 
-    def _return_article(self):
-        # Return the article and update its quantity
-        article = frappe.get_doc("Article", self.article)
-        article.quantity += 1
-        article.save()
+        self.issue_date = issue.issue_date
+        self.expected_return_date = issue.expected_return_date
 
-    def _calculate_penalty(self):
-        # Calculate any penalty for late returns
-        if not self.actual_return_date or not self.expected_return_date:
-            self.penalty_amount = 0
-            return
+        # Delay calculation
 
-        delay_days = date_diff(self.actual_return_date, self.expected_return_date)
+        delay = 0
 
-        if delay_days > 0:
-            settings = frappe.get_single("Library Setting")
-            self.penalty_amount = delay_days * settings.penalty_rate_per_day
-        else:
-            self.penalty_amount = 0
+        if self.expected_return_date and self.actual_return_date:
+            delay = int(
+                date_diff(
+                    self.actual_return_date,
+                    self.expected_return_date
+                ) or 0
+            )
+
+        # Penalty calculation
+
+        settings = frappe.get_single("Library Setting")
+        rate = float(settings.penalty_rate_per_day or 0)
+
+        penalty_amount = Decimal("0.00")
+
+        if delay > 0 and rate > 0:
+            penalty_amount = (
+                Decimal(str(delay)) *
+                Decimal(str(rate))
+            ).quantize(Decimal("0.01"))
+
+            # Create penalty record
+            penalty = frappe.new_doc("Library Penalty")
+            penalty.library_member = self.library_member
+            penalty.penalty_amount = float(penalty_amount)
+            penalty.paid_amount = penalty_amount  
+            penalty.type = "Unpaid"                      
+            penalty.flags.ignore_permissions = True
+            penalty.insert()
+
+
+ 
+        self.penalty_amount = float(penalty_amount)
+
+        # Article quantity update
+
+        article = frappe.get_doc("Article", self.article, for_update=True)
+
+        issued_qty = int(article.issued_quantity or 0)
+        total_qty = int(article.total_quantity or 0)
+
+        if issued_qty <= 0:
+            frappe.throw("Nothing to return")
+
+        new_issued = issued_qty - 1
+
+        article.db_set("issued_quantity", new_issued)
+        article.db_set("available_quantity", total_qty - new_issued)

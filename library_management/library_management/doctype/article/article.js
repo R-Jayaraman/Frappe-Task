@@ -1,8 +1,5 @@
-// Copyright (c) 2026, henry and contributors
-// For license information, please see license.txt
+// frappe.ui.form.on("article", {
+//	refresh(frm) {
 
-// frappe.ui.form.on("Article", {
-// 	refresh(frm) {
-
-// 	},
-// });
+//	},
+//});

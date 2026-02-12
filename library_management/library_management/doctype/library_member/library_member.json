@@ -11,13 +11,13 @@
   "full_name",
   "column_break_xdsn",
   "email_address",
-  "phone"
+  "phone",
+  "image"
  ],
  "fields": [
   {
    "fieldname": "first_name",
    "fieldtype": "Data",
-   "in_list_view": 1,
    "label": "First Name",
    "reqd": 1
   },
@@ -29,6 +29,8 @@
   {
    "fieldname": "full_name",
    "fieldtype": "Data",
+   "in_global_search": 1,
+   "in_list_view": 1,
    "label": "Full Name",
    "read_only": 1
   },
@@ -39,22 +41,29 @@
   {
    "fieldname": "email_address",
    "fieldtype": "Data",
+   "in_list_view": 1,
    "label": "Email Address"
   },
   {
    "fieldname": "phone",
    "fieldtype": "Phone",
    "label": "Phone"
+  },
+  {
+   "fieldname": "image",
+   "fieldtype": "Attach Image",
+   "label": "image"
   }
  ],
  "grid_page_length": 50,
+ "image_field": "image",
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-01-12 12:04:51.255122",
+ "modified": "2026-02-06 10:36:10.227425",
  "modified_by": "Administrator",
  "module": "Library Management",
  "name": "Library Member",
- "naming_rule": "Expression (old style)",
+ "naming_rule": "Expression",
  "owner": "Administrator",
  "permissions": [
   {

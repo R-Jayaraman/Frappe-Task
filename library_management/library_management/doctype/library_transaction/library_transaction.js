@@ -1,8 +1,5 @@
-// Copyright (c) 2026, henry and contributors
-// For license information, please see license.txt
+//frappe.ui.form.on("library_transaction", {
+//refresh(frm) {
 
-// frappe.ui.form.on("Library Transaction", {
-// 	refresh(frm) {
-
-// 	},
-// });
+//},
+//});

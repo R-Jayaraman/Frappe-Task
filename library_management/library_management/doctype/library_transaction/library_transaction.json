@@ -14,7 +14,6 @@
   "issue_date",
   "expected_return_date",
   "actual_return_date",
-  "is_overdue",
   "penalty_amount"
  ],
  "fields": [
@@ -27,6 +26,7 @@
   {
    "fieldname": "library_member",
    "fieldtype": "Link",
+   "in_list_view": 1,
    "label": "Library Member",
    "options": "Library Member"
   },
@@ -58,7 +58,9 @@
   {
    "fieldname": "expected_return_date",
    "fieldtype": "Date",
-   "label": "Expected Return Date"
+   "label": "Expected Return Date",
+   "read_only": 1,
+   "set_only_once": 1
   },
   {
    "fieldname": "actual_return_date",
@@ -66,15 +68,10 @@
    "label": "Actual Return Date"
   },
   {
-   "default": "0",
-   "fieldname": "is_overdue",
-   "fieldtype": "Check",
-   "label": "Is Overdue",
-   "read_only": 1
-  },
-  {
    "fieldname": "penalty_amount",
    "fieldtype": "Currency",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
    "label": "Penalty Amount",
    "read_only": 1
   }
@@ -83,11 +80,11 @@
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2026-01-19 15:16:02.309550",
+ "modified": "2026-02-12 23:58:12.511133",
  "modified_by": "Administrator",
  "module": "Library Management",
  "name": "Library Transaction",
- "naming_rule": "Expression (old style)",
+ "naming_rule": "Expression",
  "owner": "Administrator",
  "permissions": [
   {

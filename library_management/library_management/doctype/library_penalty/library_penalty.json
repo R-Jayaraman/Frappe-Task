@@ -1,34 +1,28 @@
 {
  "actions": [],
  "allow_rename": 1,
+ "autoname": "LP.#####",
  "creation": "2026-01-19 11:23:52.323102",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
   "library_member",
-  "library_transaction",
   "penalty_amount",
-  "column_break_wwcg",
   "paid_amount",
+  "column_break_wwcg",
   "payment_date",
-  "status",
+  "type",
   "amended_from"
  ],
  "fields": [
   {
    "fieldname": "library_member",
    "fieldtype": "Link",
+   "in_global_search": 1,
    "in_list_view": 1,
    "label": "Library Member",
    "options": "Library Member",
-   "reqd": 1
-  },
-  {
-   "fieldname": "library_transaction",
-   "fieldtype": "Link",
-   "in_list_view": 1,
-   "label": "Library Transaction",
-   "options": "Library Transaction",
+   "read_only": 1,
    "reqd": 1
   },
   {
@@ -36,31 +30,17 @@
    "fieldtype": "Currency",
    "in_list_view": 1,
    "label": "Penalty Amount",
-   "reqd": 1
-  },
-  {
-   "fieldname": "status",
-   "fieldtype": "Select",
-   "label": "Status",
-   "options": "Unpaid\nPaid",
+   "read_only": 1,
    "reqd": 1
   },
   {
    "fieldname": "payment_date",
    "fieldtype": "Date",
-   "label": "Payment Date",
-   "reqd": 1
+   "label": "Payment Date"
   },
   {
    "fieldname": "column_break_wwcg",
    "fieldtype": "Column Break"
-  },
-  {
-   "fieldname": "paid_amount",
-   "fieldtype": "Currency",
-   "in_list_view": 1,
-   "label": "Paid Amount",
-   "reqd": 1
   },
   {
    "fieldname": "amended_from",
@@ -71,16 +51,31 @@
    "print_hide": 1,
    "read_only": 1,
    "search_index": 1
+  },
+  {
+   "fieldname": "type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Type",
+   "options": "Unpaid\nPaid",
+   "reqd": 1
+  },
+  {
+   "fieldname": "paid_amount",
+   "fieldtype": "Currency",
+   "label": "Paid Amount",
+   "read_only": 1
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2026-01-20 16:38:26.606235",
+ "modified": "2026-02-05 13:28:19.579260",
  "modified_by": "Administrator",
  "module": "Library Management",
  "name": "Library Penalty",
+ "naming_rule": "Expression",
  "owner": "Administrator",
  "permissions": [
   {
@@ -99,6 +94,7 @@
  ],
  "row_format": "Dynamic",
  "rows_threshold_for_grid_search": 20,
+ "show_name_in_global_search": 1,
  "sort_field": "modified",
  "sort_order": "DESC",
  "states": []

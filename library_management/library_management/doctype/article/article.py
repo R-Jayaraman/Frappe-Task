@@ -1,9 +1,21 @@
-# Copyright (c) 2026, henry and contributors
-# For license information, please see license.txt
-
-# import frappe
+import frappe
 from frappe.model.document import Document
 
-
 class Article(Document):
-	pass
+
+    def validate(self):
+
+        if not self.total_quantity:
+            self.total_quantity = 0
+
+        if not self.issued_quantity:
+            self.issued_quantity = 0
+
+        if self.issued_quantity > self.total_quantity:
+            frappe.throw(
+                "Issued Quantity cannot be greater than Total Quantity"
+            )
+
+        self.available_quantity = (
+            self.total_quantity - self.issued_quantity
+        )

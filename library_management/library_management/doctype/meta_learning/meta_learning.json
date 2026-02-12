@@ -46,18 +46,18 @@
   {
    "fieldname": "full_name",
    "fieldtype": "Data",
-   "label": "Full Name",
-   "read_only": 1
+   "in_global_search": 1,
+   "label": "Full Name"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-01-25 12:32:55.313118",
+ "modified": "2026-02-05 18:31:28.740397",
  "modified_by": "Administrator",
  "module": "Library Management",
  "name": "Meta Learning",
- "naming_rule": "Expression (old style)",
+ "naming_rule": "Expression",
  "owner": "Administrator",
  "permissions": [
   {

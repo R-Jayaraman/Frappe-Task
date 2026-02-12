@@ -1,9 +1,12 @@
-# Copyright (c) 2026, henry and contributors
-# For license information, please see license.txt
-
-# import frappe
+import frappe
 from frappe.model.document import Document
 
 
 class LibraryPenalty(Document):
-	pass
+
+    def validate(self):
+        if self.paid_amount == self.penalty_amount and self.penalty_amount:
+            self.status = "Paid"
+        else:
+            self.status = "Unpaid"
+    
