@@ -42,7 +42,10 @@
    "fieldname": "email_address",
    "fieldtype": "Data",
    "in_list_view": 1,
-   "label": "Email Address"
+   "label": "Email Address",
+   "options": "Email",
+   "reqd": 1,
+   "unique": 1
   },
   {
    "fieldname": "phone",
@@ -59,7 +62,7 @@
  "image_field": "image",
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-02-06 10:36:10.227425",
+ "modified": "2026-02-19 18:41:12.136585",
  "modified_by": "Administrator",
  "module": "Library Management",
  "name": "Library Member",
